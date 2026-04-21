@@ -63,6 +63,13 @@ class TestBooksCollector:
 
     def test_get_books_for_children(self):
         collector = BooksCollector()
+        collector.add_new_book("Золушка")
+        collector.set_book_genre("Золушка", "Мультфильмы")
+        children_books = collector.get_books_for_children()
+        assert "Золушка" in children_books
+
+    def test_books_with_age_rating_not_shown_to_children(self):
+        collector = BooksCollector()
         collector.add_new_book("Оно")
         collector.set_book_genre("Оно", "Ужасы")
         children_books = collector.get_books_for_children()
